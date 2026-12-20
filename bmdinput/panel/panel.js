@@ -9,6 +9,8 @@
   const SITE = 'https://asetdisdik.id/';
   const KIBE_URL = 'https://asetdisdik.id/kib-e';
   const STORE_KEY = 'bmdKibe';
+  // Aplikasi desktop NIDATA di komputer yang sama (src-tauri/src/bmd.rs)
+  const NIDATA_URL = 'http://127.0.0.1:47615/';
 
   const now = new Date();
   const QUARTER = String(Math.floor(now.getMonth() / 3) + 1);
@@ -68,6 +70,7 @@
     queueMicrotask(() => {
       savePending = false;
       chrome.storage.local.set({ [STORE_KEY]: state }).catch((e) => console.error('Gagal menyimpan state', e));
+      kirimHasilNidata();
     });
   }
 
@@ -289,6 +292,79 @@
     meta.classList.remove('hidden');
     meta.className = 'meta error';
     meta.textContent = msg;
+  }
+
+  // ------------------------------------------------------------ NIDATA
+  async function mintaNidata(path, isi) {
+    const r = await fetch(NIDATA_URL + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(isi),
+      signal: AbortSignal.timeout(5000)
+    });
+    if (!r.ok) throw new Error('NIDATA membalas HTTP ' + r.status);
+    return r.json();
+  }
+
+  $('btnNidata').addEventListener('click', () => withBusy($('btnNidata'), 'Mengambil…', async () => {
+    if (running) { log('warn', 'Tunggu proses input selesai, atau klik Stop, sebelum mengambil data baru.'); return; }
+    let data;
+    try {
+      await kirimHasilNidata(); // status terakhir dulu, supaya yang sudah tersimpan tidak diambil lagi
+      data = (await mintaNidata('data', { versi: chrome.runtime.getManifest().version })).data;
+    } catch (e) {
+      const pesan = 'NIDATA tidak terhubung. Buka aplikasi NIDATA versi Windows di komputer ini, lalu coba lagi.';
+      log('error', pesan + ' (' + (e.message || e) + ')');
+      alertInline(pesan);
+      return;
+    }
+    if (!data || !data.rows || !data.rows.length) {
+      const pesan = 'Belum ada barang yang siap diinput di NIDATA. Centang barangnya di menu Input BMD.';
+      log('warn', pesan);
+      alertInline(pesan);
+      return;
+    }
+    const dariLain = state.data && state.data.source.type !== 'nidata';
+    if (dariLain && !(await confirmBox('Ganti data yang sedang dimuat (' + state.data.source.name + ') dengan ' + data.rows.length + ' barang dari NIDATA?', 'Ganti'))) return;
+    setData({ headers: data.headers, rows: data.rows }, { type: 'nidata', name: 'NIDATA', ids: data.ids, terkirim: {} });
+  }));
+
+  // Status per baris untuk NIDATA. Baris yang dipecah per eksemplar baru selesai kalau semua entrinya selesai.
+  function statusBaris() {
+    const perBaris = {};
+    buildEntries().forEach((e) => {
+      (perBaris[e.rowIndex] = perBaris[e.rowIndex] || []).push(state.status[e.key] || {});
+    });
+    return (state.data.source.ids || []).map((id, i) => {
+      const semua = perBaris[i] || [];
+      const masalah = semua.find((s) => s.state === 'unknown') || semua.find((s) => s.state === 'error');
+      const selesai = semua.length && semua.every((s) => s.state === 'ok' || s.state === 'exists');
+      const s = masalah || (selesai ? semua.find((x) => x.state === 'ok') || semua[0] : {});
+      return { id, state: s.state || '', msg: s.msg || '' };
+    });
+  }
+
+  // Kirim status yang berubah saja. Kalau NIDATA sedang tertutup, dicoba lagi berkala sampai terkirim.
+  let mengirim = false;
+  let nidataPutus = false;
+  async function kirimHasilNidata() {
+    const sumber = state.data && state.data.source;
+    if (mengirim || !sumber || sumber.type !== 'nidata') return;
+    const hasil = statusBaris().filter((h) => h.state !== (sumber.terkirim[h.id] || ''));
+    if (!hasil.length) return;
+    mengirim = true;
+    try {
+      await mintaNidata('hasil', { hasil });
+      hasil.forEach((h) => { sumber.terkirim[h.id] = h.state; });
+      if (nidataPutus) log('ok', 'NIDATA tersambung lagi, status input sudah dikirim.');
+      nidataPutus = false;
+      persist();
+    } catch (e) {
+      if (!nidataPutus) {
+        nidataPutus = true;
+        log('warn', 'Status input belum terkirim ke NIDATA. Buka lagi aplikasinya, nanti dikirim otomatis.');
+      }
+    } finally { mengirim = false; }
   }
 
   $('btnPaste').addEventListener('click', () => { $('pasteBox').classList.remove('hidden'); $('pasteArea').focus(); });
@@ -1108,7 +1184,7 @@
     renderLog();
     showTab(state.tab || 'data');
     await checkConnection(true);
-    setInterval(() => { if (!running) checkConnection(true); }, 6000);
+    setInterval(() => { if (!running) checkConnection(true); kirimHasilNidata(); }, 6000);
     chrome.tabs.onUpdated.addListener((id, info) => {
       if (info.status === 'complete' && !running) checkConnection(true);
     });

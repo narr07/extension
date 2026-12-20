@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>simakinput</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<main>
+  <h1>Isi SIMAK dari NIDATA</h1>
+  <p id="status" role="status">Menghubungi NIDATA…</p>
+  <form id="kerja" hidden>
+    <p><strong id="judul"></strong></p>
+    <p id="ket" class="redup"></p>
+    <label id="barisEntri" hidden>Yang diisikan
+      <select id="entri"></select>
+    </label>
+    <label class="centang"><input type="checkbox" id="timpa"> Ganti juga isian yang sudah ada</label>
+    <button type="submit" id="isi">Isi formulir</button>
+  </form>
+  <div id="hasil" role="status" hidden></div>
+  <ul id="catatan" hidden></ul>
+  <nav id="menu" hidden>
+    <p>Buka salah satu halaman ini. Untuk data yang berupa daftar, klik Tambah atau Edit dulu.</p>
+    <a href="https://simak.bidangsdmjl.id/reports/create">Laporan Kegiatan</a>
+    <a href="https://simak.bidangsdmjl.id/pbd">Rapor Pendidikan</a>
+    <a href="https://simak.bidangsdmjl.id/pkks">PKKS</a>
+    <a href="https://simak.bidangsdmjl.id/teachers">Guru</a>
+    <a href="https://simak.bidangsdmjl.id/monthly-reports">Siswa (laporan bulanan)</a>
+    <a href="https://simak.bidangsdmjl.id/graduations">Lulusan</a>
+    <a href="https://simak.bidangsdmjl.id/inclusive-students">Siswa Inklusif</a>
+    <a href="https://simak.bidangsdmjl.id/ats">Siswa ATS</a>
+    <a href="https://simak.bidangsdmjl.id/profile">Profil</a>
+    <a href="https://simak.bidangsdmjl.id/komite">Komite Sekolah</a>
+    <a href="https://simak.bidangsdmjl.id/ksp">KSP</a>
+    <a href="https://simak.bidangsdmjl.id/eds">Dokumen EDS</a>
+    <a href="https://simak.bidangsdmjl.id/eds/instrumen">Instrumen / Rekap Angket</a>
+  </nav>
+</main>
+<script src="isi.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

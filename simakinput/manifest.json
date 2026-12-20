@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "simakinput",
+  "short_name": "simakinput",
+  "version": "1.0.0",
+  "description": "Isi formulir SIMAK SD (simak.bidangsdmjl.id) dari data aplikasi NIDATA. Penyimpanan tetap dilakukan pengguna.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuG77R4+YKEfTeyK1V1+tpuhBvdkIH6wQY0VxSqCIe8uiITcIlCmEcDC6ir0Vu15pXQ5Lz5X5O6cVd9Xj9ux1eYY/whMNs7Pq3uWhm453G0W60VLIZMuzd/0LZVZl22zkSQ1SO7O2efUomojx2z063Q9eJvaAT4O0UYO0aHqFmOZr7eMWfO3Z65QJ+tOUwIGzK1FDohLGhr4zQ9XZeQ4d/rtEi1mnW1ZJKP1ql3vqRz8E0XkHGlOdHXG6b08JbRqGyv2T/Jju47l38CY/VcEOisnQLDXtV86rmrmRn/6UsnmNy8KEbwv3XRLr3AV5FYDfrqnanprPRVjpvMOOLQCmYwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://simak.bidangsdmjl.id/*",
+    "http://127.0.0.1/*"
+  ],
+  "action": {
+    "default_title": "Isi formulir SIMAK",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

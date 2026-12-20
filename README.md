@@ -5,6 +5,7 @@ Kumpulan extension browser untuk Microsoft Edge dan Google Chrome (Manifest V3).
 | Extension | Kegunaan |
 | --- | --- |
 | [bmdinput](bmdinput/) | Input data aset KIB-E (Aset Tetap Lainnya) di asetdisdik.id secara massal dari invoice PDF SIPLah, Excel, atau CSV |
+| [simakinput](simakinput/) | Isi formulir SIMAK SD (simak.bidangsdmjl.id) dari data aplikasi NIDATA |
 
 ## Memasang extension dari repo ini
 

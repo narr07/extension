@@ -2,11 +2,11 @@
   "manifest_version": 3,
   "name": "bmdinput",
   "short_name": "bmdinput",
-  "version": "1.0.0",
-  "description": "Input data aset KIB-E (Aset Tetap Lainnya) di asetdisdik.id secara massal dari invoice PDF SIPLah, Excel, atau CSV.",
+  "version": "1.1.0",
+  "description": "Input data aset KIB-E (Aset Tetap Lainnya) di asetdisdik.id secara massal dari invoice PDF SIPLah, Excel, CSV, atau NIDATA.",
   "minimum_chrome_version": "116",
   "permissions": ["storage", "sidePanel", "scripting"],
-  "host_permissions": ["https://asetdisdik.id/*"],
+  "host_permissions": ["https://asetdisdik.id/*", "http://127.0.0.1/*"],
   "background": {
     "service_worker": "background.js"
   },

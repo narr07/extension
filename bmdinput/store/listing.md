@@ -22,7 +22,7 @@ Fitur:
 
 Cara pakai: login ke asetdisdik.id, buka halaman KIB-E, klik ikon extension untuk membuka panel samping, impor data, periksa pemetaan, lalu jalankan.
 
-Privasi: semua data diproses di browser Anda. Extension hanya berkomunikasi dengan asetdisdik.id, dan tidak mengirim data ke pengembang atau pihak lain.
+Privasi: semua data diproses di browser Anda. Extension hanya berkomunikasi dengan asetdisdik.id dan, kalau dipakai, aplikasi NIDATA di komputer yang sama. Extension tidak mengirim data ke pengembang atau pihak lain.
 
 Extension ini bukan aplikasi resmi Dinas Pendidikan dan tidak berafiliasi dengan pengelola asetdisdik.id.
 
@@ -32,6 +32,7 @@ Extension ini bukan aplikasi resmi Dinas Pendidikan dan tidak berafiliasi dengan
 - Izin:
   - `storage`: menyimpan data impor dan pengaturan secara lokal.
   - `sidePanel`: menampilkan panel kerja di samping halaman.
+  - Akses host `http://127.0.0.1/*`: mengambil daftar barang dari aplikasi desktop NIDATA di komputer yang sama dan mengirim balik status inputnya. Hanya dipakai setelah tombol "Ambil dari NIDATA" diklik.
   - `scripting` + akses host `https://asetdisdik.id/*`: mengisi form "Tambah Barang" dan membaca data KIB-E di situs tersebut.
 
 ## Chrome Web Store: tab "Privacy practices"
@@ -40,12 +41,13 @@ Extension ini bukan aplikasi resmi Dinas Pendidikan dan tidak berafiliasi dengan
 - **Justifikasi `sidePanel`:** Panel kerja (impor data, pemetaan, progres) tampil di samping halaman KIB-E selama proses input.
 - **Justifikasi `scripting`:** Menyuntikkan skrip ke halaman KIB-E untuk mengisi form "Tambah Barang", menekan Save, dan membaca data KIB-E yang sudah ada untuk mencegah input ganda.
 - **Justifikasi host `https://asetdisdik.id/*`:** Extension hanya bekerja di situs ini.
+- **Justifikasi host `http://127.0.0.1/*`:** Bertukar daftar barang dan status input dengan aplikasi desktop NIDATA di komputer yang sama, hanya kalau pengguna mengklik "Ambil dari NIDATA".
 - **Remote code:** No. Semua kode, termasuk SheetJS dan pdf.js, disertakan di dalam paket.
 - **Data usage:** jangan centang kategori apa pun karena tidak ada data yang dikumpulkan pengembang. Centang ketiga pernyataan sertifikasi (tidak menjual data, tidak dipakai untuk tujuan lain, tidak untuk menilai kelayakan kredit).
 
 ## Catatan untuk tim sertifikasi (Notes for certification)
 This extension only works on https://asetdisdik.id/kib-e, which requires a school operator account (Indonesian government asset system), so reviewers cannot log in.
-The extension does not run on any other site. All processing is local; it only talks to asetdisdik.id using the user's own session.
+The extension does not run on any other site. All processing is local; it only talks to asetdisdik.id using the user's own session and, if the user clicks "Ambil dari NIDATA", to the NIDATA desktop app on the same computer (127.0.0.1).
 Without login you can still test: open the side panel, import a SIPLah invoice PDF or the Excel template (button "Unduh template Excel"), and check the Data and Pemetaan tabs.
 The connection indicator will show "Buka asetdisdik.id" because there is no logged-in session.
 Third-party libraries are bundled unmodified: SheetJS xlsx 0.18.5 (lib/xlsx.full.min.js) and pdf.js 4.10.38 (lib/pdf.min.mjs, lib/pdf.worker.min.mjs).

@@ -1,6 +1,6 @@
 # bmdinput
 
-Extension untuk Microsoft Edge dan Google Chrome yang mengisi data **KIB-E (Aset Tetap Lainnya)** di <https://asetdisdik.id/kib-e> secara massal. Sumber datanya bisa invoice PDF SIPLah, file Excel/CSV, atau tempelan dari Excel.
+Extension untuk Microsoft Edge dan Google Chrome yang mengisi data **KIB-E (Aset Tetap Lainnya)** di <https://asetdisdik.id/kib-e> secara massal. Sumber datanya bisa invoice PDF SIPLah, file Excel/CSV, tempelan dari Excel, atau aplikasi [NIDATA](https://nidata.permadi.dev).
 
 Extension ini memakai form "Tambah Barang" milik situs: mengisi field, memilih kode barang, menekan **Save**, lalu membaca pesan Sukses/Error dari server. Karena itu validasi situs tetap berlaku.
 
@@ -33,6 +33,16 @@ Extension ini memakai form "Tambah Barang" milik situs: mengisi field, memilih k
    - Entri yang disimpan lewat extension diberi status *Tersimpan* dan juga dilewati kalau proses diulang.
    - **Unduh hasil** menyimpan laporan CSV berisi status dan pesan server per entri.
 
+## Dengan NIDATA
+
+Menu **Input BMD** di aplikasi NIDATA (Windows) membaca banyak invoice sekaligus dan menyimpan riwayatnya.
+
+1. Biarkan NIDATA terbuka, lalu klik **Ambil dari NIDATA** di tab Data. Yang diambil hanya barang yang dicentang dan belum tersimpan.
+2. Pilih kode barang dan jalankan seperti biasa.
+3. Status setiap barang dikirim balik ke NIDATA. Kalau NIDATA sedang tertutup, status dikirim setelah aplikasinya dibuka lagi.
+
+Keduanya bertukar data lewat `http://127.0.0.1:47615`, jadi tidak keluar dari komputer.
+
 ## Template Excel
 
 Klik **Unduh template Excel** di tab Data saat halaman KIB-E terbuka. Daftar ruangan dan kode barang di template otomatis diambil dari akun sekolah yang sedang login.
@@ -49,7 +59,7 @@ Hanya **Judul Buku**, **Jumlah**, dan **Harga Satuan** yang wajib diisi. Kolom l
 - Proses selalu berhenti kalau server tidak membalas dalam batas waktu. Status entrinya menjadi *Cek manual*. Lihat tabel di situs dulu sebelum mengulang, karena data mungkin sudah tersimpan.
 - Field **Data Pendukung** (upload file) tidak diisi.
 - Panel samping harus tetap terbuka selama proses berjalan.
-- Data dan pengaturan disimpan lokal di browser (`chrome.storage.local`) dan tidak dikirim ke mana pun selain asetdisdik.id.
+- Data dan pengaturan disimpan lokal di browser (`chrome.storage.local`) dan tidak dikirim ke mana pun selain asetdisdik.id. Kalau datanya diambil dari NIDATA, status inputnya juga dikirim ke aplikasi itu di komputer yang sama.
 
 ## Struktur
 
